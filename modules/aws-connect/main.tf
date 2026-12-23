@@ -33,7 +33,7 @@ resource "aws_connect_user" "admin" {
   instance_id        = aws_connect_instance.this.id
   name               = var.admin_user_info.name
   password           = contains(["SAML", "EXISTING_DIRECTORY"], var.identity_management_type) ? null : var.admin_user_info.password
-  routing_profile_id = data.aws_connect_routing_profile.basic[0].id
+  routing_profile_id = data.aws_connect_routing_profile.basic[0].routing_profile_id
 
   security_profile_ids = [
     data.aws_connect_security_profile.admin[0].security_profile_id
