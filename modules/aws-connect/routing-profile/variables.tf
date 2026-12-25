@@ -23,6 +23,7 @@ variable "default_queue_as_default_outbound_queue" {
 variable "default_outbound_queue_id" {
   description = "Default outbound queue id, only provide if `default_queue_as_default_outbound_queue` is `false`"
   type        = string
+  default     = null
 }
 
 variable "media_concurrencies" {
@@ -42,6 +43,7 @@ variable "queue_configs" {
     priority = number
     queue_id = string
   }))
+  default = []
 }
 
 variable "tags" {
