@@ -13,10 +13,10 @@ resource "aws_connect_routing_profile" "this" {
   dynamic "media_concurrencies" {
     for_each = length(var.media_concurrencies) > 0 ? var.media_concurrencies : []
     content {
-      channel     = each.key.channel
-      concurrency = each.key.concurrency
+      channel     = media_concurrencies.value.channel
+      concurrency = media_concurrencies.value.concurrency
       cross_channel_behavior {
-        behavior_type = each.key.cross_channel_behavior_type
+        behavior_type = media_concurrencies.value.cross_channel_behavior_type
       }
     }
   }
@@ -25,10 +25,10 @@ resource "aws_connect_routing_profile" "this" {
   dynamic "queue_configs" {
     for_each = length(var.queue_configs) > 0 ? var.queue_configs : []
     content {
-      channel  = each.key.channel
-      delay    = each.key.delay
-      priority = each.key.priority
-      queue_id = each.key.queue_id
+      channel  = queue_configs.value.channel
+      delay    = queue_configs.value.delay
+      priority = queue_configs.value.priority
+      queue_id = queue_configs.value.queue_id
     }
   }
 
