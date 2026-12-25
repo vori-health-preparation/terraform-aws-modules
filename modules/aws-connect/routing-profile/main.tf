@@ -7,7 +7,7 @@ data "aws_connect_queue" "default" {
 resource "aws_connect_routing_profile" "this" {
   instance_id               = var.aws_instance_id
   name                      = var.name
-  default_outbound_queue_id = var.default_queue_as_default_outbound_queue ? data.aws_connect_queue.default[0] : var.default_outbound_queue_id
+  default_outbound_queue_id = var.default_queue_as_default_outbound_queue ? data.aws_connect_queue.default[0].queue_id : var.default_outbound_queue_id
   description               = var.description
 
   dynamic "media_concurrencies" {
