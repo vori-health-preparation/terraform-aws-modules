@@ -1,8 +1,8 @@
 output "user_identifiers" {
   description = "User Identifiers"
-  value = { for k, v in var.users_info : k.name => {
-    arn     = aws_connect_user.this[k.name].arn
-    id      = aws_connect_user.this[k.name].id
-    user_id = aws_connect_user.this[k.name].user_id
+  value = { for k, v in var.users_info : v.name => {
+    arn     = aws_connect_user.this[v.name].arn
+    id      = aws_connect_user.this[v.name].id
+    user_id = aws_connect_user.this[v.name].user_id
   } }
 }
